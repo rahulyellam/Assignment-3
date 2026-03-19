@@ -1,0 +1,60 @@
+Q3 – Dynamic Obstacles Path Planning (UGV)
+
+Problem Statement:
+In real-world environments, obstacles are dynamic and may not be known beforehand. The Unmanned Ground Vehicle (UGV) must navigate from a start node to a goal node while avoiding obstacles that may appear or move during execution. The objective is to find an optimal or near-optimal path in such dynamic conditions.
+
+Key Idea:
+Unlike static environments where A* or Dijkstra is used once, dynamic environments require continuous path updates. Algorithms such as D*, D* Lite, or repeated A* are used to replan paths when changes occur.
+
+Approach:
+1. Initialize start and goal positions.
+2. Assume initial map (with partial or no obstacles).
+3. Compute shortest path using A* algorithm.
+4. Start moving along the computed path.
+5. Continuously monitor environment for new obstacles.
+6. If a new obstacle is detected:
+   a. Update the grid/map.
+   b. Recompute path from current position to goal.
+7. Repeat until the goal is reached.
+
+Algorithm Steps:
+1. Input start and goal nodes.
+2. Run A* to find initial path.
+3. Move step-by-step along the path.
+4. If obstacle detected:
+   - Update environment
+   - Re-run A* from current position
+5. Continue until destination is reached.
+
+Pseudocode:
+
+function Dynamic_Astar(start, goal):
+    path = Astar(start, goal)
+
+    while current != goal:
+        move to next node
+
+        if obstacle detected:
+            update grid
+            path = Astar(current_position, goal)
+
+    return path
+
+Measures of Effectiveness:
+- Path Length: Total cost from start to goal
+- Time Taken: Time required to compute path
+- Nodes Explored: Number of nodes visited
+- Replanning Count: Number of times path is recalculated
+
+Advantages:
+- Works in real-time environments
+- Handles unknown and moving obstacles
+- More practical for robotics applications
+
+Limitations:
+- Higher computational cost
+- Frequent replanning may slow performance
+- Path may not always be perfectly optimal
+
+Conclusion:
+Dynamic path planning enables UGVs to operate efficiently in uncertain and changing environments. Algorithms like D* Lite are widely used in robotics to handle such real-world challenges.
